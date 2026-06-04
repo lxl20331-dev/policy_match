@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>政策依据与公示信息</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1E40AF',
+            secondary: '#F97316',
+            dark: '#1F2937'
+          },
+          boxShadow: {
+            card: '0 10px 25px -5px rgba(30, 64, 175, 0.12), 0 8px 10px -6px rgba(30, 64, 175, 0.08)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .match-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+      min-width: 0;
+    }
+    .match-item:last-child {
+      margin-bottom: 0;
+    }
+    .match-tag {
+      margin-top: 0.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.2rem;
+      min-width: 1.2rem;
+      height: 1.2rem;
+      border-radius: 9999px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1;
+      padding: 0;
+      flex-shrink: 0;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .match-tag.no {
+      border-color: #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+    }
+    .material-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.45rem;
+      margin-bottom: 0.25rem;
+      min-width: 0;
+    }
+    .material-item:last-child {
+      margin-bottom: 0;
+    }
+    .material-check-btn {
+      width: 1.1rem;
+      min-width: 1.1rem;
+      height: 1.1rem;
+      margin-top: 0.18rem;
+      border-radius: 9999px;
+      border: 1px solid #93c5fd;
+      background: #ffffff;
+      color: transparent;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      flex-shrink: 0;
+    }
+    .material-check-btn:hover {
+      background: #eff6ff;
+      border-color: #60a5fa;
+    }
+    .material-check-btn.is-checked {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+  <header class="bg-white shadow-sm border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-700 to-blue-500 text-white flex items-center justify-center font-bold">政</div>
+        <div>
+          <h1 class="text-xl md:text-2xl font-bold text-primary">政策依据与公示信息</h1>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8 md:py-10">
+    <section class="space-y-5">
+      <article class="policy-card no-toggle bg-white rounded-2xl shadow-card border border-slate-100 overflow-hidden">
+        <div class="bg-blue-50 border-b border-slate-200 px-4 py-3">
+          <h2 class="text-base md:text-lg font-bold text-primary text-center">政策概要</h2>
+        </div>
+        <div class="p-4 md:p-5 relative pb-12">
+          <div class="mx-auto text-left max-w-4xl min-h-6">
+            <div class="content-body leading-6 text-slate-700">
+              <div class="rounded-lg border border-slate-200 overflow-hidden">
+                <table class="w-full text-sm text-center">
+                  <tbody>
+                    <tr class="bg-white"><td class="px-3 py-2 border-b border-slate-100 w-28 font-semibold text-slate-600">政策名称</td><td class="px-3 py-2 border-b border-slate-100">普陀区关于加强沿沪宁协同创新 支持创新主体发展的实施意见</td></tr>
+                    <tr class="bg-slate-50"><td class="px-3 py-2 border-b border-slate-100 font-semibold text-slate-600">发文单位</td><td class="px-3 py-2 border-b border-slate-100">普陀区科委、普陀区发改委、普陀区财政局、普陀区投促办</td></tr>
+                    <tr class="bg-white"><td class="px-3 py-2 border-b border-slate-100 font-semibold text-slate-600">政策类型</td><td class="px-3 py-2 border-b border-slate-100">资金补贴、房租资助、创新券支持</td></tr>
+                    <tr class="bg-slate-50"><td class="px-3 py-2 border-b border-slate-100 font-semibold text-slate-600">适用对象</td><td class="px-3 py-2 border-b border-slate-100">高校、院所、科研机构、科技园区、科技企业、服务机构</td></tr>
+                    <tr class="bg-white"><td class="px-3 py-2 border-b border-slate-100 font-semibold text-slate-600">施行时间</td><td class="px-3 py-2 border-b border-slate-100">2025-12-01 至 2027-11-30</td></tr>
+                    <tr class="bg-slate-50"><td class="px-3 py-2 font-semibold text-slate-600">公开属性</td><td class="px-3 py-2">主动公开 | 索引号：SY310107202501941</td></tr>
+                    <tr class="bg-white">
+                      <td class="px-3 py-2 border-t border-slate-100 font-semibold text-slate-600">政策原文</td>
+                      <td class="px-3 py-2 border-t border-slate-100">
+                        <a href="https://www.shpt.gov.cn/zhengwu/hqzc-yspt/2025/308/200063.html" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:text-blue-800 hover:underline font-medium">
+                          关于印发《普陀区关于加强沿沪宁协同创新 支持创新主体发展的实施意见》的通知（点击查看）
+                        </a>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <button type="button" class="toggle-btn absolute bottom-4 right-4 text-xs md:text-sm px-3 py-1 rounded-md border border-blue-200 text-blue-700 bg-blue-50 hover:bg-blue-100 hidden">展开</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="policy-card bg-white rounded-2xl shadow-card border border-slate-100 overflow-hidden">
+        <div class="bg-blue-50 border-b border-slate-200 px-4 py-3">
+          <h2 class="text-base md:text-lg font-bold text-primary text-center">核心内容</h2>
+        </div>
+        <div class="p-4 md:p-5 relative pb-12">
+          <div class="mx-auto text-left max-w-4xl min-h-6">
+            <div class="content-body leading-6 text-slate-700 max-h-[15rem] overflow-hidden">
+              <div class="mb-2 text-slate-700 font-medium">本政策提供 7 项重点扶持：</div>
+              <div class="rounded-lg border border-slate-200 overflow-hidden bg-white">
+                <table class="w-full text-sm text-center">
+                  <thead class="bg-blue-100 text-slate-700">
+                    <tr>
+                      <th class="px-2 py-2 border-b border-slate-200 w-14">序号</th>
+                      <th class="px-2 py-2 border-b border-slate-200">扶持方向</th>
+                      <th class="px-2 py-2 border-b border-slate-200">支持内容简述</th>
+                      <th class="px-2 py-2 border-b border-slate-200 w-32">支持力度</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="hover:bg-slate-50"><td class="px-2 py-2 border-b border-slate-100 text-center">1</td><td class="px-2 py-2 border-b border-slate-100">概念验证中心建设</td><td class="px-2 py-2 border-b border-slate-100">科技成果评估、试制</td><td class="px-2 py-2 border-b border-slate-100 text-center">最高100万</td></tr>
+                    <tr class="bg-yellow-100 hover:bg-yellow-200"><td class="px-2 py-2 border-b border-slate-100 text-center font-semibold text-amber-900">2</td><td class="px-2 py-2 border-b border-slate-100 font-semibold text-amber-900">创新主体协同攻关</td><td class="px-2 py-2 border-b border-slate-100 font-semibold text-amber-900">揭榜挂帅联合攻关</td><td class="px-2 py-2 border-b border-slate-100 text-center font-semibold text-amber-900">最高50万</td></tr>
+                    <tr class="hover:bg-slate-50"><td class="px-2 py-2 border-b border-slate-100 text-center">3</td><td class="px-2 py-2 border-b border-slate-100">科创企业种子计划</td><td class="px-2 py-2 border-b border-slate-100">创新创业+房租资助</td><td class="px-2 py-2 border-b border-slate-100 text-center">最高30+20万</td></tr>
+                    <tr class="hover:bg-slate-50"><td class="px-2 py-2 border-b border-slate-100 text-center">4</td><td class="px-2 py-2 border-b border-slate-100">服务机构成果转化</td><td class="px-2 py-2 border-b border-slate-100">技术转移、对接服务</td><td class="px-2 py-2 border-b border-slate-100 text-center">最高50万</td></tr>
+                    <tr class="hover:bg-slate-50"><td class="px-2 py-2 border-b border-slate-100 text-center">5</td><td class="px-2 py-2 border-b border-slate-100">科技资源开放共享</td><td class="px-2 py-2 border-b border-slate-100">创新券补贴</td><td class="px-2 py-2 border-b border-slate-100 text-center">最高30万</td></tr>
+                    <tr class="hover:bg-slate-50"><td class="px-2 py-2 border-b border-slate-100 text-center">6</td><td class="px-2 py-2 border-b border-slate-100">建圈强链</td><td class="px-2 py-2 border-b border-slate-100">产业对接活动</td><td class="px-2 py-2 border-b border-slate-100 text-center">最高30万</td></tr>
+                    <tr class="hover:bg-slate-50"><td class="px-2 py-2 text-center">7</td><td class="px-2 py-2">跨区域合作与平台建设</td><td class="px-2 py-2">房租资助</td><td class="px-2 py-2 text-center">前三年30%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <button type="button" class="toggle-btn absolute bottom-4 right-4 text-xs md:text-sm px-3 py-1 rounded-md border border-blue-200 text-blue-700 bg-blue-50 hover:bg-blue-100 hidden">展开</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="policy-card no-toggle bg-white rounded-2xl shadow-card border border-slate-100 overflow-hidden">
+        <div class="bg-blue-50 border-b border-slate-200 px-4 py-3">
+          <h2 class="text-base md:text-lg font-bold text-primary text-center">申报条件</h2>
+        </div>
+        <div class="p-4 md:p-5 relative pb-12">
+          <div class="mx-auto text-left max-w-4xl min-h-6">
+            <div class="content-body leading-6 text-slate-700">
+              <div class="rounded-lg border border-slate-200 overflow-hidden bg-white">
+                  <div class="w-full px-3 py-2 text-xs text-slate-600 bg-blue-50 border-b border-slate-200">
+                    匹配结果基于当前录入企业信息预判：<span class="text-blue-700 font-medium">✓ 符合</span> / <span class="text-red-700 font-medium">✕ 不符合</span>
+                  </div>
+                  <table class="w-full table-fixed text-sm text-slate-700">
+                    <colgroup>
+                      <col style="width: 22%" />
+                      <col style="width: 46%" />
+                      <col style="width: 32%" />
+                    </colgroup>
+                    <thead class="bg-blue-100 text-slate-800">
+                      <tr>
+                        <th class="px-3 py-2.5 border-b border-slate-200 text-center">类别</th>
+                        <th class="px-3 py-2.5 border-b border-slate-200 text-left">核心申报条件</th>
+                        <th class="px-3 py-2.5 border-b border-slate-200 text-left">核心申报材料</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="align-top bg-slate-50">
+                        <td class="px-3 py-3 border-b border-slate-100 font-semibold text-slate-800 text-center align-middle">支持创新主体协同攻关</td>
+                        <td class="px-3 py-3 border-b border-slate-100 break-words">
+                          <ol class="list-none pl-0 space-y-1">
+                            <li class="match-item"><span class="match-tag">✓ 符合</span><span>1. 普陀区注册/实际经营单位</span></li>
+                            <li class="match-item"><span class="match-tag">✓ 符合</span><span>2. 有较强研发及产业化基础</span></li>
+                            <li class="match-item"><span class="match-tag">✓ 符合</span><span>3. 签有技术合作协议（明确权责）</span></li>
+                            <li class="match-item"><span class="match-tag">✓ 符合</span><span>4. 符合沿沪宁产业导向，优先支持“揭榜挂帅”</span></li>
+                            <li class="match-item"><span class="match-tag no">✕ 不符合</span><span>5. 资助≤50万元，≤投资总额50%，与合作方无股权关系</span></li>
+                            <li class="match-item"><span class="match-tag">✓ 符合</span><span>6. 未获市区财政重复支持</span></li>
+                            <li class="match-item"><span class="match-tag">✓ 符合</span><span>7. 实施周期≤2年</span></li>
+                          </ol>
+                        </td>
+                        <td class="px-3 py-3 border-b border-slate-100 break-words">
+                          <ul class="list-disc pl-5 space-y-1">
+                            <li>技术合作协议、支付凭证</li>
+                            <li>专利、软著、标准等证明</li>
+                            <li>查新报告、论文等先进性证明</li>
+                            <li>营业执照、信用报告、审计报告</li>
+                          </ul>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+              </div>
+            </div>
+            <button type="button" class="toggle-btn absolute bottom-4 right-4 text-xs md:text-sm px-3 py-1 rounded-md border border-blue-200 text-blue-700 bg-blue-50 hover:bg-blue-100 hidden">展开</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="policy-card bg-white rounded-2xl shadow-card border border-slate-100 overflow-hidden">
+        <div class="bg-blue-50 border-b border-slate-200 px-4 py-3">
+          <h2 class="text-base md:text-lg font-bold text-primary text-center">申报流程</h2>
+        </div>
+        <div class="p-4 md:p-5 relative pb-12">
+          <div class="mx-auto text-left max-w-4xl min-h-6">
+            <div class="content-body leading-6 text-slate-700 max-h-[32rem] overflow-hidden">
+              <div class="rounded-lg border border-slate-200 bg-white p-3">
+                <div class="rounded-md border border-blue-200 bg-blue-50 px-3 py-2 text-center font-medium text-blue-800 mb-3 text-sm md:text-base">
+                  ① 发布指南 → ② 在线申报 → ③ 审核评估 → ④ 资金拨付
+                </div>
+                <div class="overflow-x-auto -mx-1">
+                  <table class="w-full min-w-[640px] table-fixed text-sm border-collapse">
+                    <colgroup>
+                      <col style="width: 50%" />
+                      <col style="width: 50%" />
+                    </colgroup>
+                    <thead>
+                      <tr class="bg-slate-100 text-slate-800">
+                        <th class="px-3 py-2 border border-slate-200 text-left align-top">流程步骤与说明</th>
+                        <th class="px-3 py-2 border border-slate-200 text-left align-top">往期时间节点</th>
+                      </tr>
+                    </thead>
+                    <tbody class="text-slate-700">
+                      <tr>
+                        <td class="px-3 py-2.5 border border-slate-200 align-top"><span class="font-semibold text-slate-800">Step 1 发布指南</span>：区科委制订申报指南，明确申报条件及认定标准。</td>
+                        <td class="px-3 py-2.5 border border-slate-200 align-top text-slate-700"><span class="font-medium text-slate-800">2025年12月11日</span>（通知发布日）。区科委于该日发布申报通知及《申报指南》。</td>
+                      </tr>
+                      <tr class="bg-slate-50/80">
+                        <td class="px-3 py-2.5 border border-slate-200 align-top"><span class="font-semibold text-slate-800">Step 2 在线申报</span>：申报单位按要求提交材料至各重点地区投促中心；须在系统完成在线填报。</td>
+                        <td class="px-3 py-2.5 border border-slate-200 align-top"><span class="font-medium text-slate-800">2025年12月11日至2025年12月29日</span>（系统在线填报时间）。</td>
+                      </tr>
+                      <tr>
+                        <td class="px-3 py-2.5 border border-slate-200 align-top"><span class="font-semibold text-slate-800">Step 3 形式审查</span>：投促中心受理并进行形式审查；区科委组织专家审核评估。</td>
+                        <td class="px-3 py-2.5 border border-slate-200 align-top">
+                          <ul class="list-disc pl-4 space-y-1.5">
+                            <li><span class="font-medium text-slate-800">纸质受理与形式审查：</span>2025年12月11日至12月29日，每日上午9:00—11:00、下午14:00—16:00。</li>
+                            <li><span class="font-medium text-slate-800">转报区科委：</span>各投促中心于2025年12月30日至2026年1月5日，将经形式审查的材料与推荐情况转报区科委。</li>
+                            <li><span class="font-medium text-slate-800">区科委专家评估：</span>通知未列明具体起止日，于上述程序完成后进行。</li>
+                          </ul>
+                        </td>
+                      </tr>
+                      <tr class="bg-slate-50/80">
+                        <td class="px-3 py-2.5 border border-slate-200 align-top"><span class="font-semibold text-slate-800">Step 4 结果答复</span>：投促中心向申报单位答复审核结果。</td>
+                        <td class="px-3 py-2.5 border border-slate-200 align-top">通知未列明具体日期。形成拟立项名单后将通过门户网站公示，投促中心据此向申报单位答复。</td>
+                      </tr>
+                      <tr>
+                        <td class="px-3 py-2.5 border border-slate-200 align-top"><span class="font-semibold text-slate-800">Step 5 资金拨付</span>：区科委编制预算，区财政局拨付资金。</td>
+                        <td class="px-3 py-2.5 border border-slate-200 align-top">通知未列明具体日期。经公示无异议并经区政府审定后，由区财政按程序落实专项资金拨付。</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="mt-3 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs md:text-sm text-amber-950">
+                  <span class="font-semibold">补充（其他条款受理时间）：</span>政策第五条（科技资源开放共享）、第六条（建圈强链）的受理通知将于<span class="font-medium">2026年8月后</span>发布；第三条「种子计划」、第七条支持重大跨区域合作项目和沿沪宁协同创新平台建设条款，申报时间另行通知。
+                </div>
+              </div>
+            </div>
+            <button type="button" class="toggle-btn absolute bottom-4 right-4 text-xs md:text-sm px-3 py-1 rounded-md border border-blue-200 text-blue-700 bg-blue-50 hover:bg-blue-100 hidden">展开</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="policy-card bg-white rounded-2xl shadow-card border border-slate-100 overflow-hidden">
+        <div class="bg-blue-50 border-b border-slate-200 px-4 py-3">
+          <h2 class="text-base md:text-lg font-bold text-primary text-center">相关部门</h2>
+        </div>
+        <div class="p-4 md:p-5 relative pb-12">
+          <div class="mx-auto text-left max-w-4xl min-h-6">
+            <div class="content-body leading-6 text-slate-700 max-h-[15rem] overflow-hidden">
+              <div class="rounded-lg border border-slate-200 bg-white p-3">
+                <div class="font-semibold text-slate-800 mb-2">咨询部门</div>
+                <div>普陀区科委</div>
+                <div>电话：021-52564588</div>
+                <div>各重点地区投促中心（可查询各中心联系方式）</div>
+                <div class="mt-2 text-slate-600">工作时间：8:30-12:00，13:30-17:30</div>
+              </div>
+            </div>
+            <button type="button" class="toggle-btn absolute bottom-4 right-4 text-xs md:text-sm px-3 py-1 rounded-md border border-blue-200 text-blue-700 bg-blue-50 hover:bg-blue-100 hidden">展开</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="policy-card bg-white rounded-2xl shadow-card border border-slate-100 overflow-hidden">
+        <div class="bg-blue-50 border-b border-slate-200 px-4 py-3">
+          <h2 class="text-base md:text-lg font-bold text-primary text-center">报名入口</h2>
+        </div>
+        <div class="p-4 md:p-5 relative pb-12">
+          <div class="mx-auto text-left max-w-4xl min-h-6">
+            <div class="content-body leading-6 text-slate-700 max-h-[15rem] overflow-hidden">
+              <div class="mx-auto grid max-w-3xl md:grid-cols-2 gap-2">
+                <a href="https://zwdt.sh.gov.cn" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-center text-blue-700 hover:bg-blue-100 hover:text-blue-800">
+                  一网通办申报入口 &gt;
+                </a>
+                <a href="https://www.shpt.gov.cn/zhengwu/hqzc-yspt/2025/308/200063.html" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-center text-blue-700 hover:bg-blue-100 hover:text-blue-800">
+                  2025 年项目申报通知 &gt;
+                </a>
+              </div>
+            </div>
+            <button type="button" class="toggle-btn absolute bottom-4 right-4 text-xs md:text-sm px-3 py-1 rounded-md border border-blue-200 text-blue-700 bg-blue-50 hover:bg-blue-100 hidden">展开</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="policy-card bg-white rounded-2xl shadow-card border border-slate-100 overflow-hidden">
+        <div class="bg-blue-50 border-b border-slate-200 px-4 py-3">
+          <h2 class="text-base md:text-lg font-bold text-primary text-center">过往立项名单</h2>
+        </div>
+        <div class="p-4 md:p-5 relative pb-12">
+          <div class="mx-auto text-left max-w-4xl min-h-6">
+            <div class="content-body leading-6 text-slate-700 max-h-[15rem] overflow-hidden">
+              <div class="rounded-lg border border-slate-200 overflow-hidden bg-white">
+                <div class="bg-blue-500 text-white px-3 py-2.5 font-semibold text-center text-base">
+                  2025年度普陀区沿沪宁专项（第一批）拟立项目名单
+                </div>
+                <table class="w-full text-sm">
+                  <thead class="bg-blue-100 text-slate-800">
+                    <tr>
+                      <th class="px-3 py-2 border-b border-slate-200 w-[90px] text-center">序号</th>
+                      <th class="px-3 py-2 border-b border-slate-200 text-center">单位名称</th>
+                      <th class="px-3 py-2 border-b border-slate-200 text-center">项目名称</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="text-slate-800 font-semibold">
+                      <td colspan="3" class="px-3 py-2.5 border-b border-slate-200 text-center">支持概念验证中心建设</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-3 py-2 border-b border-slate-100 text-center">1</td>
+                      <td class="px-3 py-2 border-b border-slate-100">上海华东师大科技园管理有限公司</td>
+                      <td class="pl-16 pr-3 py-2 border-b border-slate-100">普陀区华东师大智能软件与AI+概念验证中心</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-3 py-2 border-b border-slate-100 text-center">2</td>
+                      <td class="px-3 py-2 border-b border-slate-100">上海航天科工电器研究院有限公司</td>
+                      <td class="pl-16 pr-3 py-2 border-b border-slate-100">普陀区微波光子概念验证中心</td>
+                    </tr>
+
+                    <tr class="text-slate-800 font-semibold">
+                      <td colspan="3" class="px-3 py-2.5 border-b border-slate-200 text-center">支持服务机构参与</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-3 py-2 border-b border-slate-100 text-center">1</td>
+                      <td class="px-3 py-2 border-b border-slate-100">上海机器人产业技术研究院有限公司</td>
+                      <td class="pl-16 pr-3 py-2 border-b border-slate-100">智能机器人NQI标准检测服务</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-3 py-2 border-b border-slate-100 text-center">2</td>
+                      <td class="px-3 py-2 border-b border-slate-100">上海添唯认证技术有限公司</td>
+                      <td class="pl-16 pr-3 py-2 border-b border-slate-100">打造面向沿沪宁协同创新带的合格评定服务机构</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-3 py-2 border-b border-slate-100 text-center">3</td>
+                      <td class="px-3 py-2 border-b border-slate-100">上海心河信息技术有限公司</td>
+                      <td class="pl-16 pr-3 py-2 border-b border-slate-100">第三方软件检测服务</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-3 py-2 border-b border-slate-100 text-center">4</td>
+                      <td class="px-3 py-2 border-b border-slate-100">上海有态电子科技有限公司</td>
+                      <td class="pl-16 pr-3 py-2 border-b border-slate-100">沿沪宁技术成果产业化加速服务</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-3 py-2 text-center">5</td>
+                      <td class="px-3 py-2">鼎焱泰科技（上海）有限责任公司</td>
+                      <td class="pl-16 pr-3 py-2">光电技术创新服务平台</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="rounded-lg border border-slate-200 overflow-hidden bg-white mt-4">
+                <div class="bg-blue-500 text-white px-3 py-2.5 font-semibold text-center text-base">
+                  2025年度普陀区沿沪宁专项（第二批）拟立项目名单
+                </div>
+                <table class="w-full text-sm">
+                  <thead class="bg-blue-100 text-slate-800">
+                    <tr>
+                      <th class="px-3 py-2 border-b border-slate-200 w-[90px] text-center">序号</th>
+                      <th class="px-3 py-2 border-b border-slate-200 text-center">单位名称</th>
+                      <th class="px-3 py-2 border-b border-slate-200 text-center">项目名称</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="text-slate-800 font-semibold">
+                      <td colspan="3" class="px-3 py-2.5 border-b border-slate-200 text-center">支持创新主体协同攻关</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-3 py-2 border-b border-slate-100 text-center">1</td>
+                      <td class="px-3 py-2 border-b border-slate-100">富隆捷（上海）氢能科技有限公司</td>
+                      <td class="pl-20 pr-3 py-2 border-b border-slate-100">高效碱性制氢电极材料、电解槽研发及成果转化</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-3 py-2 border-b border-slate-100 text-center">2</td>
+                      <td class="px-3 py-2 border-b border-slate-100">上海化工研究院有限公司</td>
+                      <td class="pl-20 pr-3 py-2 border-b border-slate-100">基于纳米材料增强的PE微孔隔膜技术研发</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-3 py-2 border-b border-slate-100 text-center">3</td>
+                      <td class="px-3 py-2 border-b border-slate-100">上海智康加机器人有限公司</td>
+                      <td class="pl-20 pr-3 py-2 border-b border-slate-100">基于多模态协同干预闭环控制的脑卒中精准康复系统</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-3 py-2 border-b border-slate-100 text-center">4</td>
+                      <td class="px-3 py-2 border-b border-slate-100">上海柔克智能科技有限公司</td>
+                      <td class="pl-20 pr-3 py-2 border-b border-slate-100">基于紫外机芯融合的能源设施智能巡检系统研发与产业化</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-3 py-2 text-center">5</td>
+                      <td class="px-3 py-2">上海普实医疗器械股份有限公司</td>
+                      <td class="pl-20 pr-3 py-2">柔腰卵圆孔未闭封堵器系统临床评价协同研发攻关</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <button type="button" class="toggle-btn absolute bottom-4 right-4 text-xs md:text-sm px-3 py-1 rounded-md border border-blue-200 text-blue-700 bg-blue-50 hover:bg-blue-100 hidden">展开</button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer class="bg-dark text-white py-8">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h4 class="text-lg font-bold mb-4">关于我们</h4>
+          <p class="text-gray-400">上海普陀区科创企业孵化展示系统致力于为创业企业提供全方位的资源对接与政策支持，助力企业快速成长。</p>
+        </div>
+        <div>
+          <h4 class="text-lg font-bold mb-4">联系方式</h4>
+          <div class="space-y-2 text-gray-400">
+            <div class="flex items-center">
+              <i class="fa fa-map-marker mr-2"></i>
+              <span>上海市普陀区XX路XX号</span>
+            </div>
+            <div class="flex items-center">
+              <i class="fa fa-phone mr-2"></i>
+              <span>021-XXXXXXXX</span>
+            </div>
+            <div class="flex items-center">
+              <i class="fa fa-envelope mr-2"></i>
+              <span>contact@example.com</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-lg font-bold mb-4">关注我们</h4>
+          <div class="flex space-x-4">
+            <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+              <i class="fa fa-weixin text-white"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+              <i class="fa fa-weibo text-white"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+              <i class="fa fa-linkedin text-white"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
+        <p>© 2026 上海普陀区科创企业孵化展示系统. 保留所有权利.</p>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      const MAX_LINES = 10;
+      document.querySelectorAll('.match-tag').forEach((tag) => {
+        tag.textContent = tag.textContent.includes('✕') ? '✕' : '✓';
+      });
+      document.querySelectorAll('table tbody tr td:nth-child(3) ul li').forEach((item) => {
+        const text = item.textContent.trim();
+        item.textContent = '';
+        item.classList.add('material-item');
+
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'material-check-btn';
+        button.setAttribute('aria-pressed', 'false');
+        button.setAttribute('title', '点击标记为已备齐');
+        button.textContent = '✓';
+
+        const label = document.createElement('span');
+        label.textContent = text;
+
+        button.addEventListener('click', () => {
+          const checked = button.classList.toggle('is-checked');
+          button.setAttribute('aria-pressed', checked ? 'true' : 'false');
+          button.setAttribute('title', checked ? '已标记为已备齐，点击可取消' : '点击标记为已备齐');
+        });
+
+        item.append(button, label);
+      });
+
+      document.querySelectorAll('.policy-card').forEach((card) => {
+        const content = card.querySelector('.content-body');
+        const button = card.querySelector('.toggle-btn');
+        if (!content || !button) return;
+        if (card.classList.contains('no-toggle')) return;
+
+        const lineHeight = parseFloat(getComputedStyle(content).lineHeight) || 24;
+        const collapsedHeight = lineHeight * MAX_LINES;
+        content.style.maxHeight = `${collapsedHeight}px`;
+
+        const hasOverflow = content.scrollHeight > collapsedHeight + 1;
+        if (!hasOverflow) return;
+
+        button.classList.remove('hidden');
+        button.addEventListener('click', () => {
+          const expanded = button.dataset.expanded === 'true';
+          if (expanded) {
+            content.style.maxHeight = `${collapsedHeight}px`;
+            button.textContent = '展开';
+            button.dataset.expanded = 'false';
+          } else {
+            content.style.maxHeight = `${content.scrollHeight}px`;
+            button.textContent = '收起';
+            button.dataset.expanded = 'true';
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

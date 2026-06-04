@@ -1,0 +1,1145 @@
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>上海普陀区科创企业孵化展示系统</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <!-- 统一的 Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1E40AF', // 科技蓝
+                        secondary: '#F97316', // 创新橙
+                        neutral: '#F9FAFB', // 浅灰
+                        dark: '#1F2937', // 深灰
+                        success: '#10B981', // 成功绿
+                        warning: '#F59E0B', // 警示黄
+                        info: '#3B82F6',    // 信息蓝
+                        light: '#F9FAFB',   // 浅灰
+                        'gray-medium': '#6B7280' // 中灰
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    boxShadow: {
+                        'card': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+                        'card-hover': '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .bg-gradient-blue {
+                background: linear-gradient(135deg, #1E40AF 0%, #3B82F6 100%);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.4);
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .whitespace-nowrap {
+                white-space: nowrap;
+            }
+            .timeline-node {
+                @apply w-6 h-6 rounded-full border-4 border-white cursor-pointer transition-all duration-300;
+            }
+            .timeline-node-current {
+                @apply ring-4 ring-primary ring-opacity-50;
+            }
+            .timeline-line {
+                @apply h-1 rounded-full bg-gray-300;
+                width: clamp(5rem, 12vw, 12rem);
+            }
+            .timeline-card {
+                @apply bg-slate-50 rounded-xl border border-slate-200 shadow-md p-4 transition-all duration-300 hover:shadow-xl relative;
+                z-index: 1;
+            }
+            .timeline-card:hover {
+                z-index: 80;
+                transform: translateY(-2px);
+                border-color: #93C5FD;
+            }
+            .tag {
+                @apply inline-block px-2 py-1 text-xs font-semibold rounded-full mr-1 mb-1;
+            }
+            .tag-info {
+                @apply bg-info text-white;
+            }
+            .tag-warning {
+                @apply bg-warning text-white;
+            }
+            .tag-primary {
+                @apply bg-primary text-white;
+            }
+            .tag-purple {
+                @apply bg-purple-600 text-white;
+            }
+            .tag-gray {
+                @apply bg-gray-700 text-white;
+            }
+            .tag-success {
+                @apply bg-success text-white;
+            }
+            .tooltip {
+                @apply relative inline-block cursor-pointer;
+                z-index: 120;
+            }
+            .tooltip .tooltip-panel {
+                @apply invisible absolute z-[300] bg-gray-800 text-white text-xs rounded-md p-3 top-full mt-3 opacity-0 transition-opacity duration-300 leading-relaxed text-left whitespace-normal shadow-lg left-0 translate-x-0;
+                width: 20rem;
+                max-width: calc(100vw - 1rem);
+                max-height: min(70vh, 32rem);
+                overflow-y: auto;
+            }
+            .tooltip .tooltip-panel::after {
+                content: '';
+                @apply absolute left-10 translate-x-0 bottom-full border-8 border-transparent border-b-gray-800;
+            }
+            .tooltip.tooltip-right .tooltip-panel {
+                @apply left-0 translate-x-0;
+            }
+            .tooltip.tooltip-right .tooltip-panel::after {
+                @apply left-10 translate-x-0;
+            }
+            .tooltip.tooltip-left .tooltip-panel {
+                @apply left-auto right-0 translate-x-0;
+            }
+            .tooltip.tooltip-left .tooltip-panel::after {
+                @apply left-auto right-10 translate-x-0;
+            }
+            .tooltip:hover {
+                z-index: 320;
+            }
+            .tooltip:hover .tooltip-panel {
+                @apply visible opacity-100;
+            }
+            .tooltip-title {
+                @apply font-semibold mb-1;
+            }
+            .tooltip-list {
+                @apply list-disc pl-4 space-y-1;
+            }
+            .tooltip .tooltip-panel::-webkit-scrollbar {
+                width: 6px;
+            }
+            .tooltip .tooltip-panel::-webkit-scrollbar-thumb {
+                background: rgba(255, 255, 255, 0.4);
+                border-radius: 9999px;
+            }
+
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <div id="top"></div>
+    <!-- 顶部导航栏 -->
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-gradient-blue rounded-lg flex items-center justify-center">
+                    <i class="fa fa-line-chart text-white text-xl"></i>
+                </div>
+                <h1 class="text-xl font-bold text-primary">普陀区科创生态智能匹配引擎</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-100">
+                    <i class="fa fa-moon-o text-gray-600"></i>
+                </button>
+                <button id="fullscreen-toggle" class="p-2 rounded-full hover:bg-gray-100">
+                    <i class="fa fa-expand text-gray-600"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="container mx-auto px-4 py-6">
+        <!-- 页面标题 -->
+        <div class="mb-8 text-center">
+            <h2 class="text-3xl font-bold text-dark mb-2"> </h2>
+            <p class="text-gray-600">助力科创企业快速成长，精准匹配普陀区产业资源</p>
+        </div>
+
+        <!-- 文档上传区域 -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="mb-6 md:mb-0 md:w-1/2 md:pr-8">
+                    <h3 class="text-2xl font-bold text-primary mb-4">上传项目文档</h3>
+                    <p class="text-gray-600 mb-4">上传创业公司介绍文档，系统将自动分析项目信息并匹配相关政策与资源</p>
+                    <div class="space-y-3">
+                        <div class="flex items-center">
+                            <i class="fa fa-check-circle text-green-500 mr-2"></i>
+                            <span>支持 .docx, .pdf, .txt 格式</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fa fa-check-circle text-green-500 mr-2"></i>
+                            <span>文件大小不超过 10MB</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fa fa-check-circle text-green-500 mr-2"></i>
+                            <span>自动提取关键信息与行业标签</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <div id="dropzone" class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center cursor-pointer hover:border-primary transition-colors">
+                        <div class="flex flex-col items-center">
+                            <i class="fa fa-cloud-upload text-5xl text-gray-400 mb-4"></i>
+                            <p class="text-gray-600 mb-2">拖拽文件到此处或点击上传</p>
+                            <p class="text-gray-400 text-sm mb-4">支持 Word、PDF、TXT 格式</p>
+                            <input type="file" id="file-input" class="hidden" accept=".docx,.pdf,.txt">
+                            <button id="upload-btn" class="bg-primary hover:bg-blue-700 text-white font-medium py-2 px-6 rounded-lg transition-colors">
+                                选择文件
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 分析按钮 -->
+        <div class="flex justify-center mb-8">
+            <button id="analyze-btn" class="bg-secondary hover:bg-orange-600 text-white font-medium py-3 px-8 rounded-lg transition-colors flex items-center">
+                <i class="fa fa-bar-chart mr-2"></i>
+                开始分析
+            </button>
+        </div>
+
+        <!-- 案例展示区 - 默认隐藏 -->
+        <div id="case-study" class="mb-8 hidden">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-2xl font-bold text-primary">案例展示：上海智康加机器人有限公司</h3>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="p-6">
+                    <p class="text-gray-700">智康机器人是一家致力于通过机器人技术提供居家专业康复服务的高科技企业，现阶段聚焦卒中康复与认知障碍领域，研发全周期多场景便携式智能康复机器人。成立于2022年，本轮融资需求1000万元，个人投资者资金已到位200万元。已申请6项发明专利、2项实用新型专利、1项软件著作权、1项外观专利，核心技术团队来自上海交通大学、曼彻斯特大学等，与上海机器人产业技术研究院等机构合作。曾获第三届"乌镇杯"高层次人才创业创新大赛一等奖、桐乡市A类创业领军人才项目、第四届长三角"纳米之星"创新创业大赛二等奖、太仓浏河"江海汇才"创新创业大赛二等奖。创始人徐培麒为曼彻斯特大学硕士、上海交通大学MBA，团队核心成员包括算法专家张一楠（曼彻斯特大学硕士）、首席技术官刘一帆（华东理工大学博士、瑞士洛桑联邦理工学院联合培养）等，拥有海外留学或工作经历人员，顾问团队含复旦大学附属华山医院等机构专家。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 分析结果区域 - 默认隐藏 -->
+        <div id="analysis-results" class="hidden space-y-8">
+            <!-- 项目概览 -->
+            <div class="mb-8">
+                <h3 class="text-2xl font-bold text-primary mb-4">项目概览</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- 行业领域卡片 -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fa fa-industry text-primary text-xl"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-dark">行业领域</h4>
+                        </div>
+                        <div id="industry-result" class="text-gray-700 flex flex-wrap gap-2">
+                            <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap">医疗机器人</span>
+                            <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap">康复医疗</span>
+                            <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap">智能硬件</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 核心技术卡片 -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fa fa-cogs text-green-600 text-xl"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-dark">核心技术</h4>
+                        </div>
+                        <div id="tech-result" class="text-gray-700 flex flex-wrap gap-2">
+                            <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap">机器人控制算法</span>
+                            <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap">传感器技术</span>
+                            <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap">AI康复评估</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 上游行业卡片 -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fa fa-arrow-up text-purple-600 text-xl"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-dark">上游行业</h4>
+                        </div>
+                        <div id="upstream-result" class="text-gray-700 flex flex-wrap gap-2">
+                            <span class="bg-purple-100 text-purple-600 px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap">精密机械制造</span>
+                            <span class="bg-purple-100 text-purple-600 px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap">传感器</span>
+                            <span class="bg-purple-100 text-purple-600 px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap">AI算法</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 下游行业卡片 -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fa fa-arrow-down text-orange-600 text-xl"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-dark">下游行业</h4>
+                        </div>
+                        <div id="downstream-result" class="text-gray-700 flex flex-wrap gap-2">
+                            <span class="bg-orange-100 text-orange-600 px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap">医疗机构</span>
+                            <span class="bg-orange-100 text-orange-600 px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap">养老机构</span>
+                            <span class="bg-orange-100 text-orange-600 px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap">家庭康复</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 团队分析 -->
+            <div class="mb-8">
+                <h3 class="text-2xl font-bold text-primary mb-4">团队分析</h3>
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- 团队背景 -->
+                        <div>
+                            <h4 class="text-lg font-bold text-dark mb-4">团队背景</h4>
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-3 flex-shrink-0">
+                                        <i class="fa fa-graduation-cap text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold text-dark">教育背景</h5>
+                                        <p class="text-gray-600">团队核心成员均来自国内外知名高校，包括上海交通大学、曼彻斯特大学、华东理工大学等，拥有硕士及以上学历。</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mr-3 flex-shrink-0">
+                                        <i class="fa fa-flask text-green-600"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold text-dark">研发实力</h5>
+                                        <p class="text-gray-600">核心技术团队在机器人控制算法、传感器技术、AI康复评估等领域拥有丰富经验，已申请多项发明专利。</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mr-3 flex-shrink-0">
+                                        <i class="fa fa-handshake-o text-purple-600"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold text-dark">合作资源</h5>
+                                        <p class="text-gray-600">与上海机器人产业技术研究院等机构建立合作关系，顾问团队包含复旦大学附属华山医院等机构专家。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 核心成员 -->
+                        <div>
+                            <h4 class="text-lg font-bold text-dark mb-4">核心成员</h4>
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                        <span class="text-primary font-bold">徐</span>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold text-dark">徐培麒</h5>
+                                        <p class="text-gray-600 text-sm">创始人 &amp; CEO</p>
+                                        <p class="text-gray-500 text-xs">曼彻斯特大学硕士、上海交通大学MBA</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                        <span class="text-green-600 font-bold">张</span>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold text-dark">张一楠</h5>
+                                        <p class="text-gray-600 text-sm">算法专家</p>
+                                        <p class="text-gray-500 text-xs">曼彻斯特大学硕士</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                        <span class="text-purple-600 font-bold">刘</span>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold text-dark">刘一帆</h5>
+                                        <p class="text-gray-600 text-sm">首席技术官</p>
+                                        <p class="text-gray-500 text-xs">华东理工大学博士、瑞士洛桑联邦理工学院联合培养</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 政策匹配 -->
+            <div class="mb-8">
+                <h3 class="text-2xl font-bold text-primary mb-4">企业扶持政策匹配</h3>
+
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="overflow-x-auto pb-4 mt-2">
+                        <div class="min-w-[1200px]">
+                        <!-- 时间轴 -->
+                        <div class="flex items-center justify-between mb-6 pt-2">
+                            <div class="flex flex-col items-center w-1/4 relative z-10">
+                                <div class="flex items-center w-full justify-center mb-2">
+                                    <div class="timeline-node bg-success timeline-node-current" data-stage="seed"></div>
+                                </div>
+                                <h3 class="font-bold">种子期</h3>
+                                <p class="text-sm text-gray-medium">Seed</p>
+                                <p class="text-sm font-semibold mt-1">2026</p>
+                                <p class="text-xs bg-success text-white px-2 py-1 rounded mt-1">当前状态</p>
+                            </div>
+                            <div class="timeline-line"></div>
+                            <div class="flex flex-col items-center w-1/4 relative z-10">
+                                <div class="flex items-center w-full justify-center mb-2">
+                                    <div class="timeline-node bg-info" data-stage="startup"></div>
+                                </div>
+                                <h3 class="font-bold">初创期</h3>
+                                <p class="text-sm text-gray-medium">Startup</p>
+                                <p class="text-sm font-semibold mt-1">2027</p>
+                                <p class="text-xs bg-info text-white px-2 py-1 rounded mt-1">即将达成</p>
+                            </div>
+                            <div class="timeline-line"></div>
+                            <div class="flex flex-col items-center w-1/4">
+                                <div class="flex items-center w-full justify-center mb-2">
+                                    <div class="timeline-node bg-warning" data-stage="growth"></div>
+                                </div>
+                                <h3 class="font-bold">成长期</h3>
+                                <p class="text-sm text-gray-medium">Growth</p>
+                                <p class="text-sm font-semibold mt-1">2029-2031</p>
+                                <p class="text-xs bg-warning text-white px-2 py-1 rounded mt-1">规模化跃迁</p>
+                            </div>
+                            <div class="timeline-line"></div>
+                            <div class="flex flex-col items-center w-1/4">
+                                <div class="flex items-center w-full justify-center mb-2">
+                                    <div class="timeline-node bg-gray-400" data-stage="mature"></div>
+                                </div>
+                                <h3 class="font-bold">成熟期</h3>
+                                <p class="text-sm text-gray-medium">Maturity</p>
+                                <p class="text-sm font-semibold mt-1">2032+</p>
+                                <p class="text-xs bg-gray-400 text-white px-2 py-1 rounded mt-1">证券化阶段</p>
+                            </div>
+                        </div>
+
+                        <!-- 企业发展阶段详情卡片 -->
+                        <div class="grid grid-cols-4 gap-4 mt-8">
+                            <!-- 种子期详情 -->
+                            <div class="timeline-card" id="seed-card">
+                                <h5 class="font-semibold text-primary">相关资质认定</h5>
+                                <div class="mt-2 space-y-2 mb-3">
+                                    <div class="bg-blue-50 p-2 rounded text-sm hover:bg-blue-100 transition-colors cursor-pointer">
+                                        <p><span class="font-medium">暂无</span></p>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h5 class="font-semibold text-primary">预计适配政策</h5>
+                                    <div class="mt-2 space-y-2">
+                                        <div class="bg-blue-50 p-2 rounded text-sm hover:bg-blue-100 transition-colors cursor-pointer">
+                                            <p><span class="font-medium">研发支出补贴：</span>对接上海市普陀区科技创新专项，围绕医疗机器人关键技术研发申报研发资助（按当年指南执行）</p>
+                                        </div>
+                                        <div class="bg-blue-50 p-2 rounded text-sm hover:bg-blue-100 transition-colors cursor-pointer">
+                                            <p><span class="font-medium">创业孵化服务：</span>对接普陀区科创载体与孵化平台，申请场地支持、公共服务及产业资源对接</p>
+                                        </div>
+                                        <div class="bg-blue-50 p-2 rounded text-sm hover:bg-blue-100 transition-colors cursor-pointer">
+                                            <p><span class="font-medium">算力券支持：</span>针对康复运动控制模型训练，申领每年最高10万元公共算力资源抵扣券</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 初创期详情 -->
+                            <div class="timeline-card" id="startup-card">
+                                <h5 class="font-semibold text-primary">相关资质认定</h5>
+                                <div class="mt-2 space-y-2 mb-3">
+                                    <div class="bg-blue-50 p-2 rounded text-sm hover:bg-blue-100 transition-colors cursor-pointer">
+                                        <p><span class="font-medium">创新型中小企业</span></p>
+                                    </div>
+                                    <div class="bg-blue-50 p-2 rounded text-sm hover:bg-blue-100 transition-colors cursor-pointer">
+                                        <p><span class="font-medium">科技型中小企业</span></p>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h5 class="font-semibold text-primary">预计适配政策</h5>
+                                    <div class="mt-2 space-y-2">
+                                        <div class="bg-blue-50 p-2 rounded text-sm hover:bg-blue-100 transition-colors cursor-pointer">
+                                            <p><span class="font-medium">医疗器械审评支持：</span>依托上海市药监与相关服务平台，加快创新医疗器械注册申报与审评对接</p>
+                                        </div>
+                                        <a href="./政策详情界面.html" target="_blank" rel="noopener noreferrer" class="block bg-blue-50 p-2 rounded text-sm hover:bg-blue-100 transition-colors cursor-pointer">
+                                            <p><span class="font-medium">沿沪宁协同创新：</span>普陀区通过资助硬科技种子项目、补贴样机验证及房租、鼓励跨区域联合攻关，全方位扶持科技创新主体</p>
+                                        </a>
+                                        <div class="bg-blue-50 p-2 rounded text-sm hover:bg-blue-100 transition-colors cursor-pointer">
+                                            <p><span class="font-medium">知识产权保护：</span>获得核心发明专利授权奖励，申领维权援助及海外专利布局专项资助</p>
+                                        </div>
+                                        <div class="bg-blue-50 p-2 rounded text-sm hover:bg-blue-100 transition-colors cursor-pointer">
+                                            <p><span class="font-medium">区域场景应用补贴：</span>申报普陀区“数字化转型”专项资助，对在区内医疗机构落地的康复试点项目，给予最高30%的资金补贴</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 成长期详情 -->
+                            <div class="timeline-card" id="growth-card">
+                                <h5 class="font-semibold text-primary">相关资质认定</h5>
+                                <div class="mt-2 space-y-2 mb-3">
+                                    <div class="bg-blue-50 p-2 rounded text-sm hover:bg-blue-100 transition-colors cursor-pointer">
+                                        <p><span class="font-medium">高新技术企业</span></p>
+                                    </div>
+                                    <div class="bg-blue-50 p-2 rounded text-sm hover:bg-blue-100 transition-colors cursor-pointer">
+                                        <p><span class="font-medium">专精特新中小企业</span></p>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h5 class="font-semibold text-primary">预计适配政策</h5>
+                                    <div class="mt-2 space-y-2">
+                                        <div class="bg-blue-50 p-2 rounded text-sm hover:bg-blue-100 transition-colors cursor-pointer">
+                                            <p><span class="font-medium">所得税优惠：</span>享受高新技术企业15%低税率优惠，大幅提升企业留存利润</p>
+                                        </div>
+                                        <div class="bg-blue-50 p-2 rounded text-sm hover:bg-blue-100 transition-colors cursor-pointer">
+                                            <p><span class="font-medium">首台（套）装备支持：</span>围绕上海市高端装备与智能制造政策，申报首台（套）示范应用与保险补偿支持</p>
+                                        </div>
+                                        <div class="bg-blue-50 p-2 rounded text-sm hover:bg-blue-100 transition-colors cursor-pointer">
+                                            <p><span class="font-medium">高转项目补贴：</span>申报上海市科委高新技术成果转化项目，最高可获500万元支持</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 成熟期详情 -->
+                            <div class="timeline-card" id="mature-card">
+                                <h5 class="font-semibold text-primary">相关资质认定</h5>
+                                <div class="mt-2 space-y-2 mb-3">
+                                    <div class="bg-blue-50 p-2 rounded text-sm hover:bg-blue-100 transition-colors cursor-pointer">
+                                        <p><span class="font-medium">专精特新“小巨人”</span></p>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h5 class="font-semibold text-primary">预计适配政策</h5>
+                                    <div class="mt-2 space-y-2">
+                                        <div class="bg-blue-50 p-2 rounded text-sm hover:bg-blue-100 transition-colors cursor-pointer">
+                                            <p><span class="font-medium">专精特新“小巨人”：</span>申请国家级认定，获得200万-500万元专项奖补资金支持</p>
+                                        </div>
+                                        <div class="bg-blue-50 p-2 rounded text-sm hover:bg-blue-100 transition-colors cursor-pointer">
+                                            <p><span class="font-medium">上市培育支持：</span>对接上海市普陀区企业上市培育政策，按辅导、申报、挂牌进度享受分阶段支持</p>
+                                        </div>
+                                        <div class="bg-blue-50 p-2 rounded text-sm hover:bg-blue-100 transition-colors cursor-pointer">
+                                            <p><span class="font-medium">产业链整合补贴：</span>通过兼并重组或产业链上下游整合，申请“产业升级”专项资金资助</p>
+                                        </div>
+                                        <div class="bg-blue-50 p-2 rounded text-sm hover:bg-blue-100 transition-colors cursor-pointer">
+                                            <p><span class="font-medium">国际化发展资助：</span>申请欧盟 CE 或美国 FDA 认证资助，拓展全球康复机器人市场</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 人才福利政策匹配 -->
+            <div class="mt-8 mb-8">
+                <h3 class="text-2xl font-bold text-primary mb-4">人才福利政策匹配</h3>
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="overflow-x-auto">
+                        <table class="w-full min-w-[900px] text-sm text-left border border-gray-200 rounded-lg overflow-hidden">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-3 py-2 font-semibold text-dark border-b border-gray-200">政策名称</th>
+                                    <th class="px-3 py-2 font-semibold text-dark border-b border-gray-200 whitespace-nowrap">最高金额</th>
+                                    <th class="px-3 py-2 font-semibold text-dark border-b border-gray-200 whitespace-nowrap">类型</th>
+                                    <th class="px-3 py-2 font-semibold text-dark border-b border-gray-200">申请条件（核心）</th>
+                                    <th class="px-3 py-2 font-semibold text-dark border-b border-gray-200 whitespace-nowrap">匹配度</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-gray-700">
+                                <tr class="hover:bg-gray-50/60">
+                                    <td class="px-3 py-2 border-b border-gray-100 font-medium text-dark">高层次人才创业资助</td>
+                                    <td class="px-3 py-2 border-b border-gray-100 whitespace-nowrap">¥100万元</td>
+                                    <td class="px-3 py-2 border-b border-gray-100 whitespace-nowrap">核心资金</td>
+                                    <td class="px-3 py-2 border-b border-gray-100">博士学历 / 首次普陀创业 / 公司注册1年内</td>
+                                    <td class="px-3 py-2 border-b border-gray-100"><span class="text-green-600 font-semibold">高</span></td>
+                                </tr>
+                                <tr class="hover:bg-gray-50/60">
+                                    <td class="px-3 py-2 border-b border-gray-100 font-medium text-dark">人才购房补贴</td>
+                                    <td class="px-3 py-2 border-b border-gray-100 whitespace-nowrap">¥100万元</td>
+                                    <td class="px-3 py-2 border-b border-gray-100 whitespace-nowrap">安居保障</td>
+                                    <td class="px-3 py-2 border-b border-gray-100">社保满6个月 / 首次购房 / 无其他住房补贴</td>
+                                    <td class="px-3 py-2 border-b border-gray-100"><span class="text-amber-600 font-semibold">中</span></td>
+                                </tr>
+                                <tr class="hover:bg-gray-50/60">
+                                    <td class="px-3 py-2 border-b border-gray-100 font-medium text-dark">团队研发支持</td>
+                                    <td class="px-3 py-2 border-b border-gray-100 whitespace-nowrap">¥50万元</td>
+                                    <td class="px-3 py-2 border-b border-gray-100 whitespace-nowrap">团队发展</td>
+                                    <td class="px-3 py-2 border-b border-gray-100">引进2名以上高层次人才 / 研发团队≥5人</td>
+                                    <td class="px-3 py-2 border-b border-gray-100"><span class="text-green-600 font-semibold">高</span></td>
+                                </tr>
+                                <tr class="hover:bg-gray-50/60">
+                                    <td class="px-3 py-2 font-medium text-dark">人才租房补贴</td>
+                                    <td class="px-3 py-2 whitespace-nowrap">¥5000/月</td>
+                                    <td class="px-3 py-2 whitespace-nowrap">安居保障</td>
+                                    <td class="px-3 py-2">普陀无自有住房 / 本科以上 / 在职证明</td>
+                                    <td class="px-3 py-2"><span class="text-green-600 font-semibold">高</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 行业资源 -->
+            <div class="mb-8">
+                <h3 class="text-2xl font-bold text-primary mb-4">行业资源</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- 行业专家 -->
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fa fa-user-circle text-purple-600 text-lg"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-dark">行业专家</h4>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                    <span class="text-purple-600 font-bold">田</span>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-dark">田劲松</h5>
+                                    <p class="text-gray-600 text-sm">上海机器人产业技术研究院副院长</p>
+                                    <p class="text-gray-500 text-xs">负责国家机器人检测与评定中心（总部）工作，积极推动沿沪宁产业创新带发展，已串联超60%上下游企业</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                    <span class="text-purple-600 font-bold">曹</span>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-dark">曹其新</h5>
+                                    <p class="text-gray-600 text-sm">中国人工智能学会智能机器人专业委员会常委、上海交通大学长聘教授</p>
+                                    <p class="text-gray-500 text-xs">康养机器人领域权威专家，全国机器人标准化技术委员会委员</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                    <span class="text-purple-600 font-bold">单</span>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-dark">单春雷</h5>
+                                    <p class="text-gray-600 text-sm">上海交通大学医学院源申康复研究院院长</p>
+                                    <p class="text-gray-500 text-xs">康复医学临床研究专家，聚焦神经康复、前沿器械、康养模式研究领域</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                    <span class="text-purple-600 font-bold">孙</span>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-dark">孙立宁</h5>
+                                    <p class="text-gray-600 text-sm">江苏省具身智能机器人技术重点实验室首席科学家、苏州大学机器人与微系统研究中心主任</p>
+                                    <p class="text-gray-500 text-xs">智慧医疗、康复机器人、具身智能领域顶级专家</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                    <span class="text-purple-600 font-bold">郭</span>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-dark">郭浩</h5>
+                                    <p class="text-gray-600 text-sm">苏州大学智能康复机器人概念验证项目负责人</p>
+                                    <p class="text-gray-500 text-xs">脑卒中患者居家康复、肌电/脑电感知、VR情景交互与情感计算</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                    <span class="text-purple-600 font-bold">张</span>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-dark">张梅魁</h5>
+                                    <p class="text-gray-600 text-sm">上海开普勒机器人有限公司副总经理、中国区负责人</p>
+                                    <p class="text-gray-500 text-xs">人形机器人在工业场景中的应用探索</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 知名企业家 -->
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fa fa-trophy text-orange-600 text-lg"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-dark">知名企业家</h4>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                    <span class="text-orange-600 font-bold">张</span>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-dark">张建政</h5>
+                                    <p class="text-gray-600 text-sm">上海飒智智能科技有限公司创始人、CEO</p>
+                                    <p class="text-gray-500 text-xs">上海交通大学机械工程专业（智能机器人方向）博士，专注于智能移动共融机器人研发。产品应用于汽车零部件、生物医药、新能源等领域，已进入世界500强企业并出海</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                    <span class="text-orange-600 font-bold">许</span>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-dark">许磊</h5>
+                                    <p class="text-gray-600 text-sm">上海海每康智能医疗科技有限公司创始人兼CEO、普陀区政协委员</p>
+                                    <p class="text-gray-500 text-xs">聚焦脑机接口与人工智能康复辅助设备，其“手部代偿柔性外骨骼系统”已进入上海市第二类创新医疗器械特别审查程序，获上海市“海聚英才”优胜奖、入选“东方英才”计划</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                    <span class="text-orange-600 font-bold">程</span>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-dark">程嘉伟</h5>
+                                    <p class="text-gray-600 text-sm">宇宙畅游机器人有限公司CEO</p>
+                                    <p class="text-gray-500 text-xs">从上海机器人产业技术研究院孵化的企业，聚焦四足机器人、人形机器人，产品应用于应急救援、高危巡检等场景，获“创客中国”智能机器人大赛创业组一等奖</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                    <span class="text-orange-600 font-bold">张</span>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-dark">张运龙</h5>
+                                    <p class="text-gray-600 text-sm">苏州好博医疗器械股份有限公司董事长</p>
+                                    <p class="text-gray-500 text-xs">临床康复一体化、康复医学中心及中医康复服务，明确表示希望与智能康复机器人企业合作，共同开拓社区与家庭康养领域</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                    <span class="text-orange-600 font-bold">李</span>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-dark">李建国</h5>
+                                    <p class="text-gray-600 text-sm">江苏邦邦智能科技有限公司创始人</p>
+                                    <p class="text-gray-500 text-xs">智能康复辅助机器人、智能轮椅，产品覆盖60+国家，巴黎残奥会旗手使用。毕业于哈尔滨工业大学</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-xs text-gray-500 mt-3">以上人脉信息源自上海及沪宁沿线城市资源</p>
+            </div>
+
+            <!-- 产业链资源 -->
+            <div class="mb-8">
+                <h3 class="text-2xl font-bold text-primary mb-4">产业链资源</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- 普陀区龙头企业 -->
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fa fa-star text-primary text-lg"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-dark">普陀区龙头企业</h4>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="border-l-4 border-primary pl-4">
+                                <h5 class="font-bold text-dark">上海市机器人产业技术研究院</h5>
+                                <p class="text-gray-600 text-sm">上海唯一的国家机器人检测与评定中心（总部）实施载体，牵头建立中国机器人认证（CR认证）体系。</p>
+                            </div>
+                            <div class="border-l-4 border-primary pl-4">
+                                <h5 class="font-bold text-dark">宇宙畅游</h5>
+                                <p class="text-gray-600 text-sm">从上海机器人产业研究院孵化起步，致力于智能机器人本体、核心零部件、具身智能、大模型等领域。</p>
+                            </div>
+                            <div class="border-l-4 border-primary pl-4">
+                                <h5 class="font-bold text-dark">矩阵超智</h5>
+                                <p class="text-gray-600 text-sm">专注AGI人形机器人全栈式技术研制及商业化创新应用，推出MATRIX-1人形机器人。</p>
+                            </div>
+                            <div class="border-l-4 border-primary pl-4">
+                                <h5 class="font-bold text-dark">九工机器(上海)有限公司</h5>
+                                <p class="text-gray-600 text-sm">专注于智能机器人研发、工业机器人制造及人工智能基础软件开发的高新技术企业。</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 上下游企业 -->
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fa fa-link text-green-600 text-lg"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-dark">上下游企业</h4>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <h5 class="font-bold text-dark mb-2">上游企业</h5>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap">绿的谐波（减速器）</span>
+                                    <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap">双环传动（RV减速器）</span>
+                                    <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap">步科股份（电机）</span>
+                                    <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap">鸣志电器（电机）</span>
+                                    <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap">奥比中光（传感器）</span>
+                                </div>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-dark mb-2">下游企业</h5>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap">复旦大学附属华山医院</span>
+                                    <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap">上海市第一人民医院</span>
+                                    <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap">上海养老服务协会</span>
+                                    <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap">上海康复医学会</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 发展建议 -->
+            <div class="mb-8">
+                <h3 class="text-2xl font-bold text-primary mb-4">发展建议</h3>
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-blue-50 rounded-lg p-4">
+                            <div class="flex items-center mb-3">
+                                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mr-2">
+                                    <i class="fa fa-lightbulb-o text-primary"></i>
+                                </div>
+                                <h4 class="font-bold text-dark">技术发展</h4>
+                            </div>
+                            <ul class="text-gray-700 space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fa fa-check text-primary mt-1 mr-2"></i>
+                                    <span>加强与上海交通大学、上海机器人产业技术研究院等机构的产学研合作</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check text-primary mt-1 mr-2"></i>
+                                    <span>继续推进核心技术专利布局，提升技术壁垒</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check text-primary mt-1 mr-2"></i>
+                                    <span>关注具身智能大模型发展，提升产品智能化水平</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-green-50 rounded-lg p-4">
+                            <div class="flex items-center mb-3">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-2">
+                                    <i class="fa fa-briefcase text-green-600"></i>
+                                </div>
+                                <h4 class="font-bold text-dark">市场拓展</h4>
+                            </div>
+                            <ul class="text-gray-700 space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fa fa-check text-green-600 mt-1 mr-2"></i>
+                                    <span>优先与普陀区医疗机构合作，建立示范应用场景</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check text-green-600 mt-1 mr-2"></i>
+                                    <span>利用普陀区机器人产业集群优势，拓展上下游合作</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check text-green-600 mt-1 mr-2"></i>
+                                    <span>参与长三角区域医疗康复设备采购项目</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-purple-50 rounded-lg p-4">
+                            <div class="flex items-center mb-3">
+                                <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center mr-2">
+                                    <i class="fa fa-users text-purple-600"></i>
+                                </div>
+                                <h4 class="font-bold text-dark">团队建设</h4>
+                            </div>
+                            <ul class="text-gray-700 space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fa fa-check text-purple-600 mt-1 mr-2"></i>
+                                    <span>利用普陀区人才政策，引进高端技术人才</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check text-purple-600 mt-1 mr-2"></i>
+                                    <span>与上海高校合作建立实习基地，培养后备人才</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check text-purple-600 mt-1 mr-2"></i>
+                                    <span>申请博士后科研工作站，提升研发能力</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 阶段详情弹窗 -->
+    <div id="stage-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden p-4">
+        <div class="bg-white rounded-xl shadow-lg w-full max-w-2xl max-h-[85vh] overflow-hidden">
+            <div class="flex items-center justify-between px-6 py-4 border-b">
+                <h4 id="modal-title" class="text-xl font-bold text-dark">阶段详情</h4>
+                <button id="close-modal" class="text-gray-500 hover:text-gray-700 text-xl leading-none">×</button>
+            </div>
+            <div id="modal-content" class="px-6 py-4 overflow-y-auto text-gray-700 max-h-[65vh]"></div>
+            <div class="px-6 py-4 border-t flex justify-end">
+                <button id="modal-close-btn" class="bg-primary hover:bg-blue-700 text-white px-4 py-2 rounded-lg">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部区域 -->
+    <footer class="bg-dark text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h4 class="text-lg font-bold mb-4">关于我们</h4>
+                    <p class="text-gray-400">上海普陀区科创企业孵化展示系统致力于为创业企业提供全方位的资源对接与政策支持，助力企业快速成长。</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">联系方式</h4>
+                    <div class="space-y-2 text-gray-400">
+                        <div class="flex items-center">
+                            <i class="fa fa-map-marker mr-2"></i>
+                            <span>上海市普陀区XX路XX号</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fa fa-phone mr-2"></i>
+                            <span>021-XXXXXXXX</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fa fa-envelope mr-2"></i>
+                            <span>contact@example.com</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">关注我们</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fa fa-weixin text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fa fa-weibo text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fa fa-linkedin text-white"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
+                <p>© 2026 上海普陀区科创企业孵化展示系统. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 加载动画 -->
+    <div id="loading-overlay" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg p-8 max-w-md w-full">
+            <div class="flex flex-col items-center">
+                <div class="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin mb-4"></div>
+                <h3 class="text-xl font-bold text-dark mb-2">正在分析数据</h3>
+                <p class="text-gray-600 text-center">系统正在分析项目信息并匹配相关政策与资源，请稍候...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 元素获取
+            const analyzeBtn = document.getElementById('analyze-btn');
+            const loadingOverlay = document.getElementById('loading-overlay');
+            const caseStudy = document.getElementById('case-study');
+            const analysisResults = document.getElementById('analysis-results');
+            
+            // 分析按钮点击事件
+            analyzeBtn.addEventListener('click', function() {
+                // 显示加载
+                loadingOverlay.classList.remove('hidden');
+                
+                setTimeout(function() {
+                    // 隐藏加载
+                    loadingOverlay.classList.add('hidden');
+                    
+                    // 同时显示 案例 + 全部分析结果
+                    caseStudy.classList.remove('hidden');
+                    analysisResults.classList.remove('hidden');
+                    
+                    // 平滑滚动到结果区域
+                    caseStudy.scrollIntoView({ behavior: 'smooth' });
+                }, 2500);
+            });
+            
+            // 文件上传 & 全屏功能保留
+            const dropzone = document.getElementById('dropzone');
+            const fileInput = document.getElementById('file-input');
+            const uploadBtn = document.getElementById('upload-btn');
+            
+            uploadBtn.addEventListener('click', () => fileInput.click());
+            fileInput.addEventListener('change', e => {
+                if(e.target.files.length) alert(`已选择：${e.target.files[0].name}`);
+            });
+
+            // 全屏切换
+            document.getElementById('fullscreen-toggle').addEventListener('click', () => {
+                if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+                else document.exitFullscreen();
+            });
+
+            // 时间轴卡片悬停效果
+            document.querySelectorAll('.timeline-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.classList.add('shadow-lg', 'scale-[1.01]');
+                });
+
+                card.addEventListener('mouseleave', function() {
+                    this.classList.remove('shadow-lg', 'scale-[1.01]');
+                });
+            });
+
+            // 时间轴节点点击显示详情
+            document.querySelectorAll('.timeline-node').forEach(node => {
+                node.addEventListener('click', function() {
+                    const stage = this.getAttribute('data-stage');
+                    const modal = document.getElementById('stage-modal');
+                    const modalTitle = document.getElementById('modal-title');
+                    const modalContent = document.getElementById('modal-content');
+
+                    switch(stage) {
+                        case 'seed':
+                            modalTitle.textContent = '种子期 (2026)';
+                            modalContent.innerHTML = `
+                                <p class="mb-3"><strong>阶段特征：</strong>聚焦“技术成形—验证—孵化落地”的早期窗口，优先补齐样机验证、人才与基础资源。</p>
+                                <p class="mb-3"><strong>企业阶段判定标准：</strong></p>
+                                <ul class="list-disc pl-5 mb-3">
+                                    <li>处于早期验证与孵化阶段，已形成可展示的技术成果或样机</li>
+                                    <li>核心团队与创新方向清晰，具备持续迭代与落地规划</li>
+                                    <li>具备对接普陀区载体、公共服务与场景资源的需求</li>
+                                </ul>
+                                <p class="mb-3"><strong>适配政策：</strong></p>
+                                <ul class="list-disc pl-5">
+                                    <li>研发支出补贴：对接普陀区科技创新专项，围绕关键技术研发申报资助</li>
+                                    <li>创业孵化服务：对接科创载体/孵化平台，申请场地、公共服务与产业资源对接</li>
+                                    <li>算力券支持：申领每年最高10万元公共算力资源抵扣券</li>
+                                </ul>
+                            `;
+                            break;
+                        case 'startup':
+                            modalTitle.textContent = '初创期 (2027)';
+                            modalContent.innerHTML = `
+                                <p class="mb-3"><strong>阶段特征：</strong>企业进入“产品试点+合规申报+研发体系建设”阶段，重点提升审评注册效率与税惠能力。</p>
+                                <p class="mb-3"><strong>企业阶段判定标准：</strong></p>
+                                <ul class="list-disc pl-5 mb-3">
+                                    <li>符合科技型中小企业评价要求，具备持续研发与成果产出</li>
+                                    <li>完成原型/样机并进入小规模验证或试点阶段</li>
+                                    <li>形成基本研发管理与知识产权布局能力</li>
+                                </ul>
+                                <p class="mb-3"><strong>适配政策：</strong></p>
+                                <ul class="list-disc pl-5">
+                                    <li>医疗器械审评支持：依托上海市药监与相关服务平台，加快创新医疗器械注册申报与审评对接</li>
+                                    <li>沿沪宁协同创新：资助硬科技种子项目、补贴样机验证及房租、鼓励跨区域联合攻关</li>
+                                    <li>知识产权保护：获得核心发明专利授权奖励，申领维权援助及海外专利布局专项资助</li>
+                                    <li>区域场景应用补贴：对在区内医疗机构落地的康复试点项目，给予最高30%的资金补贴</li>
+                                </ul>
+                            `;
+                            break;
+                        case 'growth':
+                            modalTitle.textContent = '成长期 (2029-2031)';
+                            modalContent.innerHTML = `
+                                <p class="mb-3"><strong>阶段特征：</strong>企业进入“高企认定+规模增长”阶段，强化研发体系和税优能力。</p>
+                                <p class="mb-3"><strong>企业阶段判定标准：</strong></p>
+                                <ul class="list-disc pl-5 mb-3">
+                                    <li>注册与产权：注册满1年并具备核心自主知识产权</li>
+                                    <li>研发强度：研发费用占比按收入区间达到3%-5%门槛</li>
+                                    <li>收入与人员：高新收入占比≥60%，科技人员占比≥10%</li>
+                                    <li>补充建议：连续盈利2年、年度营收达100万元以上有助通过评审</li>
+                                </ul>
+                                <p class="mb-3"><strong>适配政策：</strong></p>
+                                <ul class="list-disc pl-5">
+                                    <li>所得税优惠：享受高新技术企业15%低税率优惠</li>
+                                    <li>首台（套）装备支持：申报首台（套）示范应用与保险补偿支持</li>
+                                    <li>高转项目补贴：申报上海市科委高新技术成果转化项目，最高可获500万元支持</li>
+                                </ul>
+                            `;
+                            break;
+                        case 'mature':
+                            modalTitle.textContent = '成熟期 (2032+)';
+                            modalContent.innerHTML = `
+                                <p class="mb-3"><strong>阶段特征：</strong>企业进入资本化与全球化发展阶段，围绕上市培育、产业链整合与国际认证加速扩张。</p>
+                                <p class="mb-3"><strong>企业阶段判定标准：</strong></p>
+                                <ul class="list-disc pl-5 mb-3">
+                                    <li>专精特新“小巨人”企业：具备国家级标杆培育基础，持续创新与市场领先</li>
+                                    <li>新三板/科创板上市企业：完成规范治理与合规准备，具备挂牌/上市路径与执行能力</li>
+                                    <li>上市龙头企业：具备产业链整合与国际化拓展能力，形成规模化行业影响力</li>
+                                </ul>
+                                <p class="mb-3"><strong>适配政策：</strong></p>
+                                <ul class="list-disc pl-5">
+                                    <li>专精特新“小巨人”：申请国家级认定，获得200万-500万元专项奖补资金支持</li>
+                                    <li>上市培育支持：对接普陀区企业上市培育政策，按辅导、申报、挂牌进度享受分阶段支持</li>
+                                    <li>产业链整合补贴：通过兼并重组或产业链上下游整合，申请“产业升级”专项资金资助</li>
+                                    <li>国际化发展资助：申请欧盟 CE 或美国 FDA 认证资助，拓展全球康复机器人市场</li>
+                                </ul>
+                            `;
+                            break;
+                    }
+
+                    modal.classList.remove('hidden');
+                });
+            });
+
+            // 关闭弹窗
+            document.getElementById('close-modal').addEventListener('click', function() {
+                document.getElementById('stage-modal').classList.add('hidden');
+            });
+
+            document.getElementById('modal-close-btn').addEventListener('click', function() {
+                document.getElementById('stage-modal').classList.add('hidden');
+            });
+
+            document.getElementById('stage-modal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.add('hidden');
+                }
+            });
+
+            // 时间轴节点悬停效果
+            document.querySelectorAll('.timeline-node').forEach(node => {
+                node.addEventListener('mouseenter', function() {
+                    this.classList.add('scale-125');
+                });
+
+                node.addEventListener('mouseleave', function() {
+                    this.classList.remove('scale-125');
+                });
+            });
+        });
+
+        // 返回/前进时（bfcache）保留分析状态，但把滚动位置回到顶部
+        window.addEventListener('pageshow', function(e) {
+            if (e.persisted) window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+        });
+    </script>
+</body>
+</html>
